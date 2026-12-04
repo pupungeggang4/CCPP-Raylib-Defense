@@ -7,7 +7,7 @@
 #include "gamevar.h"
 
 void sceneLevelSelectReady(GameVar* gameVar) {
-
+    gameVar->pageLevel = 0;
 }
 
 void sceneLevelSelectUpdate(GameVar* gameVar) {
@@ -28,10 +28,19 @@ void sceneLevelSelectRender(GameVar* gameVar) {
         };
         drawRect(rect, YELLOW);
         Vector2 pos = {rect.x + uiLevelSelect.textLevel.x, rect.y + uiLevelSelect.textLevel.y};
-        char buf[10];
+        char buf[16];
         snprintf(buf, sizeof(buf), "%d", i + 1);
         drawText(buf, pos, 20, BLACK);
     }
+
+    drawRect(uiLevelSelect.buttonPrev, YELLOW);
+    drawText("Prev", uiLevelSelect.textPrev, 20, BLACK); 
+    drawRect(uiLevelSelect.buttonNext, YELLOW);
+    drawText("Next", uiLevelSelect.textNext, 20, BLACK);
+
+    char buf[16];
+    snprintf(buf, sizeof(buf), "%d/7", gameVar->pageLevel + 1);
+    drawText(buf, uiLevelSelect.textPage, 20, BLACK);
 }
 
 void sceneLevelSelectMouseUp(GameVar* gameVar, Vector2 pos, int button) {
@@ -50,6 +59,12 @@ void sceneLevelSelectMouseUp(GameVar* gameVar, Vector2 pos, int button) {
                 gameVar->sceneNext = S_BATTLE;
                 gameVar->state = ST_START;
             }
+        }
+
+        if (CheckCollisionPointRec(pos, uiLevelSelect.buttonPrev)) {
+            if (gameVar->pageLevel > 0) gameVar->pageLevel -= 1;
+        } else if (CheckCollisionPointRec(pos, uiLevelSelect.buttonNext)) {
+            if (gameVar->pageLevel < 6) gameVar->pageLevel += 1;
         }
     }
 }

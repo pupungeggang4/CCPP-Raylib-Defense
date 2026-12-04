@@ -21,6 +21,12 @@ struct UILevelSelect {
     Vector2 buttonLevelSize;
     Vector2 buttonLevelStep;
     Vector2 textLevel;
+
+    Rectangle buttonPrev;
+    Vector2 textPrev;
+    Rectangle buttonNext;
+    Vector2 textNext;
+    Vector2 textPage;
 };
 
 struct UIBattle {
@@ -36,6 +42,8 @@ struct UIWindowStart {
 
 struct UIWindowReward {
     Rectangle rect;
+    Vector2 textTitle;
+    Rectangle buttons[3];
 };
 
 struct UIMenu {

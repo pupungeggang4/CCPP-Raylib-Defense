@@ -16,7 +16,12 @@ UILevelSelect uiLevelSelect = {
     {60, 80}, // buttonLevelStart
     {120, 120}, // buttonLevelSize
     {140, 140}, // buttonLevelStep
-    {10, 10} // textLevel
+    {10, 10}, // textLevel
+    {60, 500, 160, 80}, // buttonPrev
+    {80, 520}, // textPrev
+    {580, 500, 160, 80}, // buttonNext
+    {600, 520}, // textNext
+    {380, 520}, // textPage
 };
 
 UIBattle uiBattle = {
@@ -31,7 +36,9 @@ UIWindowStart uiWindowStart = {
 };
 
 UIWindowReward uiWindowReward = {
-
+    {80, 60, 640, 480}, // rect
+    {100, 80}, // textTitle
+    {{100, 120, 160, 240}, {320, 120, 160, 240}, {540, 120, 160, 240}}, // buttons
 };
 
 UIMenu uiMenu = {

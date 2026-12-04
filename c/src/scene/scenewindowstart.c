@@ -15,11 +15,7 @@ void sceneWindowStartUpdate(GameVar* gameVar) {
 
 void sceneWindowStartRender(GameVar* gameVar) {
     drawRect(uiWindowStart.rect, YELLOW);
-    if (gameVar->mode == CLASSIC) {
-        drawText("Ready for Battle", uiWindowStart.textTitle, 20, BLACK);
-    } else {
-        drawText("Select", uiWindowStart.textTitle, 20, BLACK);
-    }
+    drawText("Ready for Battle", uiWindowStart.textTitle, 20, BLACK);
     drawRect(uiWindowStart.buttonStart, PINK);
     drawText("Start", uiWindowStart.textStart, 20, BLACK);
 }

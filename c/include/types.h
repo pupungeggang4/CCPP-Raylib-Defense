@@ -17,6 +17,11 @@ typedef struct UIWindowStart UIWindowStart;
 typedef struct UIWindowReward UIWindowReward;
 typedef struct UIMenu UIMenu;
 
+typedef struct Unit Unit;
+typedef struct Card Card;
+typedef struct Effect Effect;
+typedef struct Battle Battle;
+
 typedef struct SceneLevelSelectVar SceneLevelSelectVar;
 typedef struct SceneBattleVar SceneBattleVar;
 typedef struct GameVar GameVar;

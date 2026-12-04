@@ -24,6 +24,11 @@ void sceneWindowStartUpdate(GameVar*);
 void sceneWindowStartRender(GameVar*);
 void sceneWindowStartMouseUp(GameVar*, Vector2, int);
 
+void sceneWindowRewardReady(GameVar*);
+void sceneWindowRewardUpdate(GameVar*);
+void sceneWindowRewardRender(GameVar*);
+void sceneWindowRewardMouseUp(GameVar*, Vector2, int);
+
 void sceneMenuReady(GameVar*);
 void sceneMenuUpdate(GameVar*);
 void sceneMenuRender(GameVar*);
